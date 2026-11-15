@@ -32,13 +32,74 @@ flowchart LR
 | 01 | [Basics](chapter_01_Basics/) | Console output, variables, loops, functions, environment check, hot code | ✅ Complete |
 | 02 | [JavaScript Concepts](chapter_02_Javascript_Concepts/) | Declaring and reassigning variables | 🟡 In progress |
 | 03 | [Identifiers & Literals](chapter_03_Identifier_Literals/) | Identifier rules, reserved words, naming cases, comments | 🟡 In progress |
-| 04 | Data Types & Operators | Primitive types, `typeof`, operators | ⏳ Planned |
-| 05 | Control Flow | `if` / `else`, `switch`, loops | ⏳ Planned |
-| 06 | Functions & Scope | Arrow functions, closures, hoisting | ⏳ Planned |
-| 07 | Objects & Arrays | Destructuring, spread, array methods | ⏳ Planned |
-| 08 | Asynchronous JavaScript | Promises, `async` / `await` | ⏳ Planned |
-| 09 | Playwright Fundamentals | Locators, actions, assertions | ⏳ Planned |
-| 10 | Framework Design | Page Object Model, fixtures, reporting, CI/CD | ⏳ Planned |
+| 04 | [JavaScript Concepts: Variables & Functions](chapter_04_Javascript_Concepts/) | `var`, `let`, `const`, scope, hoisting, functions | 🟡 In progress |
+| 05 | Data Types & Operators | Primitive types, `typeof`, operators | ⏳ Planned |
+| 06 | Control Flow | `if` / `else`, `switch`, loops | ⏳ Planned |
+| 07 | Functions & Scope (advanced) | Arrow functions, closures, hoisting | ⏳ Planned |
+| 08 | Objects & Arrays | Destructuring, spread, array methods | ⏳ Planned |
+| 09 | Asynchronous JavaScript | Promises, `async` / `await` | ⏳ Planned |
+| 10 | Playwright Fundamentals | Locators, actions, assertions | ⏳ Planned |
+| 11 | Framework Design | Page Object Model, fixtures, reporting, CI/CD | ⏳ Planned |
+
+---
+
+## Concepts Explained
+
+Plain-language explanations of what each lesson teaches. Every concept links to the file where you can run it.
+
+### Chapter 01: Basics
+
+| Concept | Explanation | Example | Lesson |
+|---|---|---|---|
+| `console.log` | Prints a value to the terminal. It is the main way to see what your code is doing. | `console.log("Hello");` | [01](chapter_01_Basics/01_Basics.js) |
+| Variable | A named box that stores a value so you can use it again later. | `let x = 10;` | [01](chapter_01_Basics/01_Basics.js) |
+| `for` loop | Repeats a block of code a set number of times. | `for (let i = 0; i < 10; i++) { ... }` | [02](chapter_01_Basics/02_JS.js) |
+| Function | A reusable block of code. Define it once and call it as many times as you need. | `function print() { ... }` | [02](chapter_01_Basics/02_JS.js) |
+| Shadowing | A variable declared inside a block can share its name with an outer one. The inner one is a separate variable and does not change the outer one. | `let a = 10;` then `let a = 0` inside a loop | [02](chapter_01_Basics/02_JS.js) |
+| `process` object | Node.js gives you information about the machine it runs on: operating system, CPU type and Node version. | `process.platform` | [03](chapter_01_Basics/03_JS_Verify_Setup.js) |
+| Hot code | Code that runs many times. The JavaScript engine notices it and optimizes it so it runs faster. | `add()` called 1000 times in a loop | [04](chapter_01_Basics/04_HotCode.js) |
+
+### Chapter 02: JavaScript Concepts
+
+| Concept | Explanation | Example | Lesson |
+|---|---|---|---|
+| Re-assignment | A variable can be given a new value after it is created. The old value is replaced. | `var v = 10;` then `v = 20;` | [05](chapter_02_Javascript_Concepts/05_JS_Basics.js) |
+
+### Chapter 03: Identifiers & Literals
+
+| Concept | Explanation | Example | Lesson |
+|---|---|---|---|
+| Identifier | The name you give to a variable, function or class. | In `var age = 25;`, `age` is the identifier. | [06](chapter_03_Identifier_Literals/06_Identifier_Rules.js) |
+| Naming rules | A name must start with a letter, `$` or `_`. After that it can also contain digits. No spaces or symbols like `-` or `@`. | `$price`, `_count`, `user123` | [Rules](chapter_03_Identifier_Literals/Identifier_Rules_Examples.js) |
+| Case sensitivity | Uppercase and lowercase letters are different. `amit` and `Amit` are two separate variables. | `var amit = 60; var Amit = 70;` | [Rules](chapter_03_Identifier_Literals/Identifier_Rules_Examples.js) |
+| Reserved keywords | Words JavaScript already uses, such as `if`, `for` and `class`. You cannot use them as names. | `var if = 1;` is an error | [Rules](chapter_03_Identifier_Literals/Identifier_Rules_Examples.js) |
+| camelCase | First word lowercase, each next word starts with a capital. Used for variables and functions. | `firstName` | [07](chapter_03_Identifier_Literals/07_Identifier_Part2.js) |
+| PascalCase | Every word starts with a capital. Used for classes and Page Objects. | `LoginPage` | [07](chapter_03_Identifier_Literals/07_Identifier_Part2.js) |
+| snake_case | Lowercase words joined with `_`. Rare in JavaScript. | `first_name` | [07](chapter_03_Identifier_Literals/07_Identifier_Part2.js) |
+| UPPER_SNAKE_CASE | Capital letters joined with `_`. Used for constants that never change. | `BASE_URL` | [07](chapter_03_Identifier_Literals/07_Identifier_Part2.js) |
+| kebab-case | Lowercase words joined with `-`. Cannot be a JavaScript name, but is used for file names, CSS and URLs. | `login-page.spec.js` | [07](chapter_03_Identifier_Literals/07_Identifier_Part2.js) |
+| Comments | Notes in your code that JavaScript ignores. `//` is for one line and `/* ... */` is for many lines. | `// this is ignored` | [08](chapter_03_Identifier_Literals/08_Comments.js) |
+| JSDoc | A special comment that describes a function, its inputs and its output. | `/** @param {number} a */` | [08](chapter_03_Identifier_Literals/08_Comments.js) |
+
+### Chapter 04: Variables & Functions
+
+| Concept | Explanation | Example | Lesson |
+|---|---|---|---|
+| `var` | The old way to declare a variable. It can be re-declared and re-assigned. | `var browser = "Chrome";` | [09](chapter_04_Javascript_Concepts/09_var_let_const.js) |
+| `let` | The modern way to declare a variable. It can be re-assigned but not re-declared. | `let retrycount = 0;` | [09](chapter_04_Javascript_Concepts/09_var_let_const.js) |
+| `const` | Declares a value that cannot be changed or re-declared. | `const c = 3.14;` | [09](chapter_04_Javascript_Concepts/09_var_let_const.js) |
+| Re-declaration | Declaring the same variable name twice. `var` allows it. `let` and `const` give an error. | `var a = 1; var a = 2;` works | [09](chapter_04_Javascript_Concepts/09_var_let_const.js) |
+| Function scope (`var`) | A `var` is visible in the whole function, even outside an `if` or `for` block. Only a function creates a new scope. | `i` is still readable after a `for (var i ...)` loop | [11](chapter_04_Javascript_Concepts/11_var_explained.js) |
+| Block scope (`let`) | A `let` only exists inside the `{ }` block where it is declared. Outside it, the variable is not defined. | `let executionTime` inside an `if` is unavailable outside it | [12](chapter_04_Javascript_Concepts/12_let_people_love.js) |
+| `ReferenceError` | The error you get when you use a variable that does not exist in the current scope. | `executionTime is not defined` | [12](chapter_04_Javascript_Concepts/12_let_people_love.js) |
+| Function | Wrap code in a function so you can reuse it instead of copying it. Define it once with `function`, then call it with `()`. | `function greet() { ... }` then `greet();` | [10](chapter_04_Javascript_Concepts/10_functions.js) |
+| `const` rules | A `const` cannot be given a new value (`TypeError`) or declared again (`SyntaxError`). Use it for values that never change. | `const BASE_URL = "www.google.com";` | [13](chapter_04_Javascript_Concepts/13_const_explanied.js) |
+| `var` vs `let` scope | Same code, different result. With `var`, a change inside an `if` block overwrites the function's variable (prints `30`). With `let`, the block has its own variable and the outer one stays `20`. | `var` prints `F--> 30`, `let` prints `F--> 20` | [14](chapter_04_Javascript_Concepts/14_var_functionscope.js), [15](chapter_04_Javascript_Concepts/15_let_scope.js) |
+| Hoisting | JavaScript registers `var` declarations before running the code. So you can read a `var` before its line, but it holds `undefined` until the assignment runs. | `console.log(greeting);` before `var greeting = "Hello";` prints `undefined` | [16](chapter_04_Javascript_Concepts/16_Hoisting.js) |
+| Hoisting in a function | The same happens inside a function. The `var` is hoisted to the top of that function. | `status_code` prints `undefined` before it is assigned | [17](chapter_04_Javascript_Concepts/17_Hoisting_fn.js) |
+
+> [!TIP]
+> Quick rule: use `const` by default, `let` when the value must change, and avoid `var` in new code.
 
 <details>
 <summary><b>View all lesson files</b></summary>
@@ -64,6 +125,17 @@ LEARNPLAYWRIGHT2X/
 │   ├── VS_Code_keyboard_shortcut_window.md   # VS Code shortcuts for Windows
 │   └── VS_Code_keyboard_shortcut_mac.md      # VS Code shortcuts for macOS
 │
+├── chapter_04_Javascript_Concepts/
+│   ├── 09_var_let_const.js                   # var vs let vs const, re-declaration, first function
+│   ├── 10_functions.js                       # Defining and calling a function
+│   ├── 11_var_explained.js                   # var is function-scoped
+│   ├── 12_let_people_love.js                 # let is block-scoped
+│   ├── 13_const_explanied.js                 # const cannot be re-assigned or re-declared
+│   ├── 14_var_functionscope.js               # var scope across function and block
+│   ├── 15_let_scope.js                       # let scope across function and block
+│   ├── 16_Hoisting.js                        # Hoisting of var
+│   └── 17_Hoisting_fn.js                     # Hoisting inside a function
+│
 └── README.md
 ```
 
@@ -88,7 +160,7 @@ node chapter_03_Identifier_Literals/07_Identifier_Part2.js
 ```
 
 > [!NOTE]
-> Examples that would throw an error are commented out on purpose, so each file still runs. Remove the `//` in front of one to see the error.
+> Most examples that would throw an error are commented out on purpose, so each file still runs. Remove the `//` in front of one to see the error. The exception is `12_let_people_love.js`, which throws a `ReferenceError` at the end on purpose to show that `let` is block-scoped. `17_Hoisting_fn.js` also ends with a `ReferenceError`, because it calls `log()`, which is not defined (`console.log` is probably what was meant).
 
 ---
 
