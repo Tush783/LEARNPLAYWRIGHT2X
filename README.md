@@ -96,7 +96,7 @@ Plain-language explanations of what each lesson teaches. Every concept links to 
 | `const` rules | A `const` cannot be given a new value (`TypeError`) or declared again (`SyntaxError`). Use it for values that never change. | `const BASE_URL = "www.google.com";` | [13](chapter_04_Javascript_Concepts/13_const_explanied.js) |
 | `var` vs `let` scope | Same code, different result. With `var`, a change inside an `if` block overwrites the function's variable (prints `30`). With `let`, the block has its own variable and the outer one stays `20`. | `var` prints `F--> 30`, `let` prints `F--> 20` | [14](chapter_04_Javascript_Concepts/14_var_functionscope.js), [15](chapter_04_Javascript_Concepts/15_let_scope.js) |
 | Hoisting | JavaScript registers `var` declarations before running the code. So you can read a `var` before its line, but it holds `undefined` until the assignment runs. | `console.log(greeting);` before `var greeting = "Hello";` prints `undefined` | [16](chapter_04_Javascript_Concepts/16_Hoisting.js) |
-| Hoisting in a function | The same happens inside a function. The `var` is hoisted to the top of that function. | `status_code` prints `undefined` before it is assigned | [17](chapter_04_Javascript_Concepts/17_Hoisting_fn.js) |
+| Hoisting in a function | The same happens inside a function. The `var` is hoisted to the top of that function. | `status_code` prints `undefined` first, then `Active` after the assignment | [17](chapter_04_Javascript_Concepts/17_Hoisting_fn.js) |
 
 > [!TIP]
 > Quick rule: use `const` by default, `let` when the value must change, and avoid `var` in new code.
@@ -160,8 +160,7 @@ node chapter_03_Identifier_Literals/07_Identifier_Part2.js
 ```
 
 > [!NOTE]
-> Most examples that would throw an error are commented out on purpose, so each file still runs. Remove the `//` in front of one to see the error. The exception is `12_let_people_love.js`, which throws a `ReferenceError` at the end on purpose to show that `let` is block-scoped. `17_Hoisting_fn.js` also ends with a `ReferenceError`, because it calls `log()`, which is not defined (`console.log` is probably what was meant).
-
+> Most examples that would throw an error are commented out on purpose, so each file still runs. Remove the `//` in front of one to see the error. The exception is `12_let_people_love.js`, which throws a `ReferenceError` at the end on purpose to show that `let` is block-scoped.
 ---
 
 ## Conventions
