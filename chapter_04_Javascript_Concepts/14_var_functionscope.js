@@ -12,7 +12,7 @@ function printHello() {
         var a = 30;
         console.log(a);
     }
-    console.log("F-->", a);
+    console.log("F-->", a); // Var is only function scoped
 }
 console.log("G-->", a);
 

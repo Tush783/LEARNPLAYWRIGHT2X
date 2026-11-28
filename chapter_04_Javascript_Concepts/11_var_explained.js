@@ -1,5 +1,6 @@
 var a = 10;
-//var is funtion-scoped
+var a = 40;
+//var is function-scoped
 
 console.log(a); // 10 //global scope
 
