@@ -12,6 +12,7 @@ function printHello() {
         var a = 30;
         console.log(a);
     }
+    console.log(a); //leaked outside the if block
 }
 
 printHello(); // calling the function

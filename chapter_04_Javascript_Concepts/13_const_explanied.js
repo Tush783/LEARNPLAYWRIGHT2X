@@ -10,8 +10,10 @@ name = "done"; /// reassignment is possible
 {
     let name = "Dutta"; //allowed since let is block scoped
 }
+
 function say() {
-    let name = "Dutta";
+    let name = "Dutta"; ///allowed since let is block scoped
 }
+
 say();
 say();
