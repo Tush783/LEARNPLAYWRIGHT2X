@@ -32,14 +32,15 @@ flowchart LR
 | 01 | [Basics](chapter_01_Basics/) | Console output, variables, loops, functions, environment check, hot code | ✅ Complete |
 | 02 | [JavaScript Concepts](chapter_02_Javascript_Concepts/) | Declaring and reassigning variables | 🟡 In progress |
 | 03 | [Identifiers & Literals](chapter_03_Identifier_Literals/) | Identifier rules, reserved words, naming cases, comments | 🟡 In progress |
-| 04 | [JavaScript Concepts: Variables & Functions](chapter_04_Javascript_Concepts/) | `var`, `let`, `const`, scope, hoisting, functions | 🟡 In progress |
-| 05 | Data Types & Operators | Primitive types, `typeof`, operators | ⏳ Planned |
-| 06 | Control Flow | `if` / `else`, `switch`, loops | ⏳ Planned |
-| 07 | Functions & Scope (advanced) | Arrow functions, closures, hoisting | ⏳ Planned |
-| 08 | Objects & Arrays | Destructuring, spread, array methods | ⏳ Planned |
-| 09 | Asynchronous JavaScript | Promises, `async` / `await` | ⏳ Planned |
-| 10 | Playwright Fundamentals | Locators, actions, assertions | ⏳ Planned |
-| 11 | Framework Design | Page Object Model, fixtures, reporting, CI/CD | ⏳ Planned |
+| 04 | [JavaScript Concepts: Variables & Functions](chapter_04_Javascript_Concepts/) | `var`, `let`, `const`, scope, hoisting, TDZ, functions | 🟡 In progress |
+| 05 | [Literals](chapter_05_Literal/) | `null`, `undefined`, number literals, strings, template literals | 🟡 In progress |
+| 06 | Data Types & Operators | Primitive types, `typeof`, operators | ⏳ Planned |
+| 07 | Control Flow | `if` / `else`, `switch`, loops | ⏳ Planned |
+| 08 | Functions & Scope (advanced) | Arrow functions, closures, hoisting | ⏳ Planned |
+| 09 | Objects & Arrays | Destructuring, spread, array methods | ⏳ Planned |
+| 10 | Asynchronous JavaScript | Promises, `async` / `await` | ⏳ Planned |
+| 11 | Playwright Fundamentals | Locators, actions, assertions | ⏳ Planned |
+| 12 | Framework Design | Page Object Model, fixtures, reporting, CI/CD | ⏳ Planned |
 
 ---
 
@@ -97,9 +98,24 @@ Plain-language explanations of what each lesson teaches. Every concept links to 
 | `var` vs `let` scope | Same code, different result. With `var`, a change inside an `if` block overwrites the function's variable (prints `30`). With `let`, the block has its own variable and the outer one stays `20`. | `var` prints `F--> 30`, `let` prints `F--> 20` | [14](chapter_04_Javascript_Concepts/14_var_functionscope.js), [15](chapter_04_Javascript_Concepts/15_let_scope.js) |
 | Hoisting | JavaScript registers `var` declarations before running the code. So you can read a `var` before its line, but it holds `undefined` until the assignment runs. Behind the scenes, `var greeting;` is hoisted, while `greeting = "Hello"` stays on its original line. | `console.log(greeting);` before `var greeting = "Hello";` prints `undefined` | [16](chapter_04_Javascript_Concepts/16_Hoisting.js) |
 | Hoisting in a function | The same happens inside a function. The `var` is hoisted to the top of that function. | `status_code` prints `undefined` first, then `Active` after the assignment | [17](chapter_04_Javascript_Concepts/17_Hoisting_fn.js) |
+| `let` hoisting and TDZ | `let` is hoisted but cannot be used before its declaration line. That gap is the Temporal Dead Zone (TDZ), and reading the variable there throws a `ReferenceError`. | `console.log(score);` before `let score = 100;` is an error | [18](chapter_04_Javascript_Concepts/18_let_hoisting.js) |
+| TDZ in a block | A `let` inside a block has its own TDZ, even if an outer variable has the same name. | Inner `x` prints `block`, outer `x` stays `global` | [19](chapter_04_Javascript_Concepts/19_let_hoisting_block.js) |
+| `const` and TDZ | `const` follows the same TDZ rule as `let`. | `console.log(c);` before `const c = "Pramod";` is an error | [20](chapter_04_Javascript_Concepts/20_let_const.js), [21](chapter_04_Javascript_Concepts/21_Jr_QA.js) |
 
 > [!TIP]
 > Quick rule: use `const` by default, `let` when the value must change, and avoid `var` in new code.
+
+### Chapter 05: Literals
+
+| Concept | Explanation | Example | Lesson |
+|---|---|---|---|
+| Literal | A fixed value written directly in the code. | `"Alice"`, `3.14`, `true`, `null` | [22](chapter_05_Literal/22_Literal.js) |
+| `undefined` | No value has been given yet. JavaScript sets it. | `let middleName;` | [23](chapter_05_Literal/23_null_undefined.js) |
+| `null` | Intentionally empty. You set it. Its `typeof` is `"object"`, a known JavaScript bug. | `let selectedUser = null;` | [23](chapter_05_Literal/23_null_undefined.js), [24](chapter_05_Literal/24_null.js) |
+| Number literals | Numbers can be written as integers, decimals, exponents, binary, octal or hexadecimal. Very large whole numbers use `BigInt`. | `42`, `1e6`, `0b1010`, `0o77`, `0xFF`, `10n` | [25](chapter_05_Literal/25_Literal_All.js), [26](chapter_05_Literal/26_literal_number_all.js) |
+| String quotes | Single and double quotes work the same way. Use one kind inside the other, or escape it with a backslash. | `'He said "Hello"'` | [27](chapter_05_Literal/27_String.js) |
+| Template literal | A string in backticks that inserts values with `${ }` and can span several lines. | `` `Hi ${firstname}` `` | [28](chapter_05_Literal/28_Template_Literal.js) |
+| Backtick vs quotes | Only backticks replace `${name}` with its value. Quotes print it as plain text. | `` `Hello ${name}` `` prints `Hello Tushar` | [29](chapter_05_Literal/29_backtick_single_double.js) |
 
 <details>
 <summary><b>View all lesson files</b></summary>
@@ -134,7 +150,21 @@ LEARNPLAYWRIGHT2X/
 │   ├── 14_var_functionscope.js               # var scope across function and block
 │   ├── 15_let_scope.js                       # let scope across function and block
 │   ├── 16_Hoisting.js                        # Hoisting of var
-│   └── 17_Hoisting_fn.js                     # Hoisting inside a function
+│   ├── 17_Hoisting_fn.js                     # Hoisting inside a function
+│   ├── 18_let_hoisting.js                    # let hoisting and the TDZ
+│   ├── 19_let_hoisting_block.js              # TDZ inside a block
+│   ├── 20_let_const.js                       # const and the TDZ
+│   └── 21_Jr_QA.js                           # TDZ practice with a const URL
+│
+├── chapter_05_Literal/
+│   ├── 22_Literal.js                         # Types of literals
+│   ├── 23_null_undefined.js                  # null vs undefined
+│   ├── 24_null.js                            # typeof with null, undefined and strings
+│   ├── 25_Literal_All.js                     # Number literal practice
+│   ├── 26_literal_number_all.js              # All number types
+│   ├── 27_String.js                          # Single and double quotes
+│   ├── 28_Template_Literal.js                # Template literals
+│   └── 29_backtick_single_double.js          # Backtick vs quotes
 │
 └── README.md
 ```
@@ -160,7 +190,8 @@ node chapter_03_Identifier_Literals/07_Identifier_Part2.js
 ```
 
 > [!NOTE]
-> Most examples that would throw an error are commented out on purpose, so each file still runs. Remove the `//` in front of one to see the error. The exception is `12_let_people_love.js`, which throws a `ReferenceError` at the end on purpose to show that `let` is block-scoped.
+> Most examples that would throw an error are commented out on purpose, so each file still runs. Remove the `//` in front of one to see the error. Some files stop with a `ReferenceError`: `12_let_people_love.js` (block scope) and files 18, 20 and 21 (TDZ) do so on purpose. `28_Template_Literal.js` stops at its Playwright line, because `page` only exists inside a Playwright test.
+
 ---
 
 ## Conventions
