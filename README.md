@@ -34,13 +34,14 @@ flowchart LR
 | 03 | [Identifiers & Literals](chapter_03_Identifier_Literals/) | Identifier rules, reserved words, naming cases, comments | 🟡 In progress |
 | 04 | [JavaScript Concepts: Variables & Functions](chapter_04_Javascript_Concepts/) | `var`, `let`, `const`, scope, hoisting, TDZ, functions | 🟡 In progress |
 | 05 | [Literals](chapter_05_Literal/) | `null`, `undefined`, number literals, strings, template literals | 🟡 In progress |
-| 06 | Data Types & Operators | Primitive types, `typeof`, operators | ⏳ Planned |
-| 07 | Control Flow | `if` / `else`, `switch`, loops | ⏳ Planned |
-| 08 | Functions & Scope (advanced) | Arrow functions, closures, hoisting | ⏳ Planned |
-| 09 | Objects & Arrays | Destructuring, spread, array methods | ⏳ Planned |
-| 10 | Asynchronous JavaScript | Promises, `async` / `await` | ⏳ Planned |
-| 11 | Playwright Fundamentals | Locators, actions, assertions | ⏳ Planned |
-| 12 | Framework Design | Page Object Model, fixtures, reporting, CI/CD | ⏳ Planned |
+| 06 | [Operators](chapter_06_Operator/) | Arithmetic, comparison, `==` vs `===`, logical, string, compound operators | 🟡 In progress |
+| 07 | Data Types | Primitive types, `typeof`, type conversion | ⏳ Planned |
+| 08 | Control Flow | `if` / `else`, `switch`, loops | ⏳ Planned |
+| 09 | Functions & Scope (advanced) | Arrow functions, closures, hoisting | ⏳ Planned |
+| 10 | Objects & Arrays | Destructuring, spread, array methods | ⏳ Planned |
+| 11 | Asynchronous JavaScript | Promises, `async` / `await` | ⏳ Planned |
+| 12 | Playwright Fundamentals | Locators, actions, assertions | ⏳ Planned |
+| 13 | Framework Design | Page Object Model, fixtures, reporting, CI/CD | ⏳ Planned |
 
 ---
 
@@ -117,6 +118,22 @@ Plain-language explanations of what each lesson teaches. Every concept links to 
 | Template literal | A string in backticks that inserts values with `${ }` and can span several lines. | `` `Hi ${firstname}` `` | [28](chapter_05_Literal/28_Template_Literal.js) |
 | Backtick vs quotes | Only backticks replace `${name}` with its value. Quotes print it as plain text. | `` `Hello ${name}` `` prints `Hello Tushar` | [29](chapter_05_Literal/29_backtick_single_double.js) |
 
+### Chapter 06: Operators
+
+| Concept | Explanation | Example | Lesson |
+|---|---|---|---|
+| Assignment (`=`) | Stores a value in a variable. Assigning again replaces the old value. | `x = 20;` | [30](chapter_06_Operator/30_Operator.js) |
+| Arithmetic | Maths on numbers: `+` `-` `*` `/` `%`. | `10 + 20` gives `30` | [31](chapter_06_Operator/31_Arithmetic_Op.js) |
+| Modulus (`%`) | Gives the remainder after division. `n % 2 == 0` means `n` is even. | `29 % 2` gives `1` | [32](chapter_06_Operator/32_Modulus_Op.js) |
+| Exponent (`**`) | Raises a number to a power. | `2 ** 3` gives `8` | [33](chapter_06_Operator/33_Expo_Op.js) |
+| Compound assignment | A shortcut that changes a variable using its own value. | `x += 10` means `x = x + 10` | [34](chapter_06_Operator/34_IQ.js) |
+| Comparison | Compares two values and gives `true` or `false`: `>` `<` `>=` `<=` `==` `===` `!=` `!==`. | `10 >= 10` is `true` | [35](chapter_06_Operator/35_Comparision_Op.js) |
+| Loose (`==`) vs strict (`===`) | `==` converts types before comparing. `===` checks the type and the value, with no conversion. Prefer `===`. | `42 == "42"` is `true`, `42 === "42"` is `false` | [36](chapter_06_Operator/36_Comparision_Strict_Loose.js) |
+| Confusing `==` results | `null` is loosely equal only to `undefined`. Two strings are compared as text, so `"" == "0"` is `false` even though `0 == ""` and `0 == "0"` are both `true`. | `null == 0` is `false` | [37](chapter_06_Operator/37_IQ_Loose_Strict.js), [38](chapter_06_Operator/38_confusing_comparison.js) |
+| Logical | `&&` is AND, `||` is OR and `!` is NOT. | `true && false` is `false` | [39](chapter_06_Operator/39_Logical_Op.js) |
+| String concatenation | `+` and `+=` join strings together. | `s += " Tushar"` | [40](chapter_06_Operator/40_String_Con_Op.js) |
+| `null` in comparisons | With `>` and `>=`, `null` becomes `0`. So `null >= 0` is `true` but `null > 0` is `false`. | `null >= 0` | [44](chapter_06_Operator/44_Null_Op.js) |
+
 <details>
 <summary><b>View all lesson files</b></summary>
 
@@ -164,7 +181,24 @@ LEARNPLAYWRIGHT2X/
 │   ├── 26_literal_number_all.js              # All number types
 │   ├── 27_String.js                          # Single and double quotes
 │   ├── 28_Template_Literal.js                # Template literals
-│   └── 29_backtick_single_double.js          # Backtick vs quotes
+│   ├── 29_backtick_single_double.js          # Backtick vs quotes
+│
+├── chapter_06_Operator/
+│   ├── 30_Operator.js                        # Assignment operator
+│   ├── 31_Arithmetic_Op.js                   # Arithmetic operators
+│   ├── 32_Modulus_Op.js                      # Modulus operator
+│   ├── 33_Expo_Op.js                         # Exponent operator
+│   ├── 34_IQ.js                              # Compound operators
+│   ├── 35_Comparision_Op.js                  # Comparison operators
+│   ├── 36_Comparision_Strict_Loose.js        # Loose vs strict comparison
+│   ├── 37_IQ_Loose_Strict.js                 # Confusing loose comparisons
+│   ├── 38_confusing_comparison.js            # == vs === cases
+│   ├── 39_Logical_Op.js                      # Logical operators
+│   ├── 40_String_Con_Op.js                   # String concatenation
+│   ├── 41_Ternary.js                         # Ternary operator (empty for now)
+│   ├── 42_Type_Op.js                         # Type operators (empty for now)
+│   ├── 43_Incre_Decre_Op.js                  # Increment / decrement (empty for now)
+│   └── 44_Null_Op.js                         # null in comparisons
 │
 └── README.md
 ```
